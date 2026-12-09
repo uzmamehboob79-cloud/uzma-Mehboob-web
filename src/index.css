@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #1f0609;
+  --color-obsidian-card: #320b10;
+  --color-pearl: #fff5f5;
+  --color-slate-mist: #2a080c;
+  --color-ink: #fff5f5;
+  --color-ink-muted: #e6c4c7;
+  --color-cobalt: #991b1b;
+  --color-cobalt-bright: #b91c1c;
+  --color-cobalt-soft: #f87171;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-obsidian);
+    color: #fff5f5;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.accent-gradient {
+  background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+}
+
+.obsidian-surface-gradient {
+  background: radial-gradient(circle at 75% 20%, rgba(220, 38, 38, 0.16) 0%, rgba(42, 8, 12, 0) 58%),
+    linear-gradient(155deg, #2a080c 0%, #360b11 58%, #210609 100%);
+}
+
+.obsidian-deep-gradient {
+  background: radial-gradient(circle at 20% 25%, rgba(220, 38, 38, 0.15) 0%, rgba(34, 6, 10, 0) 56%),
+    linear-gradient(160deg, #22060a 0%, #2e090e 100%);
+}
+
+/* Marquee animation for section ribbon */
+@keyframes ribbon-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ribbon {
+  display: flex;
+  width: max-content;
+  animation: ribbon-scroll 34s linear infinite;
+}
+
+.animate-ribbon:hover {
+  animation-play-state: paused;
+}
+
+@keyframes services-slide-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-services-left {
+  display: flex;
+  width: max-content;
+  animation: services-slide-left 36s linear infinite;
+}
+
+.animate-services-left:hover,
+.animate-services-left:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ribbon,
+  .animate-services-left {
+    animation: none;
+  }
+}
